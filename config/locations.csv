@@ -1,0 +1,26 @@
+location_id,city,country,country_code,region_group,latitude,longitude,timezone
+th_bkk,Bangkok,Thailand,TH,Thailand,13.7563,100.5018,Asia/Bangkok
+th_hdq,Hat Yai,Thailand,TH,Thailand,7.0084,100.4747,Asia/Bangkok
+th_cei,Chiang Rai,Thailand,TH,Thailand,19.9105,99.8406,Asia/Bangkok
+th_uth,Udon Thani,Thailand,TH,Thailand,17.4138,102.7872,Asia/Bangkok
+th_ubp,Ubon Ratchathani,Thailand,TH,Thailand,15.2287,104.8564,Asia/Bangkok
+th_usm,Koh Samui,Thailand,TH,Thailand,9.5120,100.0136,Asia/Bangkok
+th_utp,Pattaya,Thailand,TH,Thailand,12.9236,100.8825,Asia/Bangkok
+th_kor,Nakhon Ratchasima,Thailand,TH,Thailand,14.9799,102.0978,Asia/Bangkok
+th_kbv,Krabi,Thailand,TH,Thailand,8.0863,98.9063,Asia/Bangkok
+jp_tyo,Tokyo,Japan,JP,Global,35.6762,139.6503,Asia/Tokyo
+kr_sel,Seoul,South Korea,KR,Global,37.5665,126.9780,Asia/Seoul
+vn_han,Hanoi,Vietnam,VN,Global,21.0285,105.8542,Asia/Ho_Chi_Minh
+my_kul,Kuala Lumpur,Malaysia,MY,Global,3.1390,101.6869,Asia/Kuala_Lumpur
+id_jkt,Jakarta,Indonesia,ID,Global,-6.2088,106.8456,Asia/Jakarta
+ph_mnl,Manila,Philippines,PH,Global,14.5995,120.9842,Asia/Manila
+cn_bjs,Beijing,China,CN,Global,39.9042,116.4074,Asia/Shanghai
+in_del,New Delhi,India,IN,Global,28.6139,77.2090,Asia/Kolkata
+au_cbr,Canberra,Australia,AU,Global,-35.2809,149.1300,Australia/Sydney
+fr_par,Paris,France,FR,Global,48.8566,2.3522,Europe/Paris
+de_ber,Berlin,Germany,DE,Global,52.5200,13.4050,Europe/Berlin
+es_mad,Madrid,Spain,ES,Global,40.4168,-3.7038,Europe/Madrid
+it_rom,Rome,Italy,IT,Global,41.9028,12.4964,Europe/Rome
+ca_ott,Ottawa,Canada,CA,Global,45.4215,-75.6972,America/Toronto
+br_bsb,Brasilia,Brazil,BR,Global,-15.7975,-47.8919,America/Sao_Paulo
+eg_cai,Cairo,Egypt,EG,Global,30.0444,31.2357,Africa/Cairo

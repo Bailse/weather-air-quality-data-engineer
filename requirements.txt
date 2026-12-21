@@ -1,0 +1,17 @@
+# Ingestion
+httpx>=0.27,<1.0
+psycopg[binary]>=3.1,<4.0
+python-dotenv>=1.0,<2.0
+
+# Transformation
+dbt-postgres>=1.8,<2.0
+
+# Orchestration
+prefect>=3.0,<4.0
+
+# Dashboard
+streamlit>=1.36,<2.0
+pandas>=2.2,<3.0
+
+# Testing
+pytest>=8.0,<9.0
