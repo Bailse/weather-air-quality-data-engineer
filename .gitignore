@@ -1,0 +1,14 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+# Python artifacts
+__pycache__/
+.venv/
+*.pyc
+*.venv
+dbt_project/target/
+.DS_Store
+dbt_project/dbt_packages/
+dbt_project/logs/
+profiles.yml
