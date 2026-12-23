@@ -1,0 +1,17 @@
+location_id,city,country,country_code,region_group,latitude,longitude,timezone
+th_bkk,Bangkok,Thailand,TH,Thailand,13.7563,100.5018,Asia/Bangkok
+th_cnx,Chiang Mai,Thailand,TH,Thailand,18.7883,98.9853,Asia/Bangkok
+th_hkt,Phuket,Thailand,TH,Thailand,7.8804,98.3923,Asia/Bangkok
+th_kkc,Khon Kaen,Thailand,TH,Thailand,16.4419,102.8360,Asia/Bangkok
+jp_tyo,Tokyo,Japan,JP,Global,35.6762,139.6503,Asia/Tokyo
+sg_sin,Singapore,Singapore,SG,Global,1.3521,103.8198,Asia/Singapore
+gb_lon,London,United Kingdom,GB,Global,51.5072,-0.1276,Europe/London
+us_nyc,New York,United States,US,Global,40.7128,-74.0060,America/New_York
+ae_dxb,Dubai,United Arab Emirates,AE,Global,25.2048,55.2708,Asia/Dubai
+is_rek,Reykjavik,Iceland,IS,Global,64.1466,-21.9426,Atlantic/Reykjavik
+mn_uln,Ulaanbaatar,Mongolia,MN,Global,47.8864,106.9057,Asia/Ulaanbaatar
+br_sao,Sao Paulo,Brazil,BR,Global,-23.5505,-46.6333,America/Sao_Paulo
+id_jkt,Jakarta,Indonesia,ID,Global,-6.2088,106.8456,Asia/Jakarta
+ch_zrh,Zurich,Switzerland,CH,Global,47.3769,8.5417,Europe/Zurich
+eg_cai,Cairo,Egypt,EG,Global,30.0444,31.2357,Africa/Cairo
+mx_mex,Mexico City,Mexico,MX,Global,19.4326,-99.1332,America/Mexico_City

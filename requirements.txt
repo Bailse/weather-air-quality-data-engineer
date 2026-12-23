@@ -5,9 +5,7 @@ python-dotenv>=1.0,<2.0
 
 # Transformation
 dbt-postgres>=1.8,<2.0
-
-# Orchestration
-prefect>=3.0,<4.0
+pydantic>=2.0,<3.0
 
 # Dashboard
 streamlit>=1.36,<2.0
