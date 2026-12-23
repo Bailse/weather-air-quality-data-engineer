@@ -15,11 +15,6 @@ A Thailand + Global Weather & Air Quality Analytics Pipeline using **only free, 
    - Hourly variables: `pm2_5`, `pm10`, `us_aqi`, `european_aqi`
 - Always pass `timezone=UTC` when requesting data so storage is standardized in UTC. Convert to local time (`Asia/Bangkok` / city timezone) in dbt.
 
-## Locations to Track (`config/locations.csv`)
-Columns: `location_id,city,country,country_code,region_group,latitude,longitude,timezone`
-- Thailand: Bangkok (`th_bkk`), Chiang Mai (`th_cnx`), Phuket (`th_hkt`), Khon Kaen (`th_kkc`)
-- Global: Tokyo (`jp_tyo`), Singapore (`sg_sin`), London (`gb_lon`), New York (`us_nyc`)
-
 ## Tech Stack
 - Database: **PostgreSQL in Docker** (`docker-compose.yml` + `.env`) with 3 schemas: `raw`, `silver`, `gold`
 - Ingestion: Python (`requests`, `psycopg[binary]`, `python-dotenv`, retries with backoff, logging)
