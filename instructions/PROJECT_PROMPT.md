@@ -115,9 +115,23 @@ Columns: `location_id,city,country,country_code,region_group,latitude,longitude,
 - GitHub Actions cron timing may drift by a few minutes; `past_days=2` with idempotent upserts handles delays safely.
 
 ## Milestones (Build Order)
-1. **Foundation:** `config/locations.csv`, `DATABASE_URL` in `.env.example`/`.env`, Neon project + read-only role, verify Docker Postgres & Python dependencies.
-2. **Common & DB Layer:** `src/common/config.py`, `src/common/logging.py`, `src/ingestion/schemas.py`, `src/ingestion/db.py` (DDL init + idempotent upserts).
-3. **Ingestion & Tests:** `api_client.py`, `parsers.py`, `tests/unit/test_parsers.py`, `ingest_daily.py`, `backfill.py`, `tests/integration/test_db_upsert.py`.
-4. **Transformation (dbt):** `dbt_project.yml`, `profiles.yml.example`, `sources.yml`, `silver` views, `gold` tables, `schema.yml` tests.
-5. **Automation & CI (GitHub Actions):** `.github/workflows/ci.yml` and `.github/workflows/daily_pipeline.yml`.
-6. **Dashboard & Portfolio Polish:** `src/dashboard/app.py` deployed to Streamlit Community Cloud, end-to-end verification, and portfolio-ready `README.md`.
+1. **Foundation:** [~] In Progress (mostly done)
+   - [x] `config/locations.csv` (16 locations: 4 Thailand + 12 Global)
+   - [x] `DATABASE_URL` in `.env.example` / `.env`
+   - [x] `docker-compose.yml` (Postgres 16) & `requirements.txt` (includes `pydantic`, no `prefect`)
+   - [x] Neon project config (`.neon`, `neon.ts`)
+   - [ ] Verify Neon read-only role & Docker Postgres connection
+2. **Common & DB Layer:** [x] Done
+   - [x] `src/common/config.py` (`get_database_url`, `Location`, `load_locations`)
+   - [x] `src/common/logging.py` (`get_logger`, UTC logging — *untracked*)
+   - [x] `src/ingestion/schemas.py` (`WeatherHourlyRow`, `AirQualityHourlyRow`, `IngestionRunRecord` — *untracked*)
+   - [x] `src/ingestion/db.py` (`get_connection`, `init_db`, `upsert_weather_hourly`, `upsert_air_quality`, `upsert_ingestion_run` — *untracked*)
+3. **Ingestion & Tests:** [~] In Progress
+   - [x] `tests/integration/test_db_upsert.py` (*untracked*, covers weather, air quality & ingestion run upserts)
+   - [ ] `api_client.py`, `parsers.py`, `tests/unit/test_parsers.py`, `ingest_daily.py`, `backfill.py`
+4. **Transformation (dbt):** [ ] Not Started
+   - [ ] `dbt_project.yml`, `profiles.yml.example`, `sources.yml`, `silver` views, `gold` tables, `schema.yml` tests
+5. **Automation & CI (GitHub Actions):** [ ] Not Started
+   - [ ] `.github/workflows/ci.yml` and `.github/workflows/daily_pipeline.yml`
+6. **Dashboard & Portfolio Polish:** [ ] Not Started
+   - [ ] `src/dashboard/app.py` deployed to Streamlit Community Cloud, end-to-end verification, and portfolio-ready `README.md`
