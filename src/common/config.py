@@ -3,7 +3,7 @@ from pathlib import Path
 import csv , os 
 from dotenv import load_dotenv
 
-PROJECT_ROOT = Path(__file__).parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -42,4 +42,3 @@ def load_locations() -> list[Location] : # load a csv file (base on country that
             locations.append(Location.model_validate(row))
 
     return locations
-
