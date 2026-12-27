@@ -115,23 +115,12 @@ Columns: `location_id,city,country,country_code,region_group,latitude,longitude,
 - GitHub Actions cron timing may drift by a few minutes; `past_days=2` with idempotent upserts handles delays safely.
 
 ## Milestones (Build Order)
-1. **Foundation:** [~] In Progress (mostly done)
-   - [x] `config/locations.csv` (16 locations: 4 Thailand + 12 Global)
-   - [x] `DATABASE_URL` in `.env.example` / `.env`
-   - [x] `docker-compose.yml` (Postgres 16) & `requirements.txt` (includes `pydantic`, no `prefect`)
-   - [x] Neon project config (`.neon`, `neon.ts`)
-   - [ ] Verify Neon read-only role & Docker Postgres connection
-2. **Common & DB Layer:** [x] Done
-   - [x] `src/common/config.py` (`get_database_url`, `Location`, `load_locations`)
-   - [x] `src/common/logging.py` (`get_logger`, UTC logging — *untracked*)
-   - [x] `src/ingestion/schemas.py` (`WeatherHourlyRow`, `AirQualityHourlyRow`, `IngestionRunRecord` — *untracked*)
-   - [x] `src/ingestion/db.py` (`get_connection`, `init_db`, `upsert_weather_hourly`, `upsert_air_quality`, `upsert_ingestion_run` — *untracked*)
-3. **Ingestion & Tests:** [~] In Progress
-   - [x] `tests/integration/test_db_upsert.py` (*untracked*, covers weather, air quality & ingestion run upserts)
-   - [ ] `api_client.py`, `parsers.py`, `tests/unit/test_parsers.py`, `ingest_daily.py`, `backfill.py`
-4. **Transformation (dbt):** [ ] Not Started
-   - [ ] `dbt_project.yml`, `profiles.yml.example`, `sources.yml`, `silver` views, `gold` tables, `schema.yml` tests
-5. **Automation & CI (GitHub Actions):** [ ] Not Started
-   - [ ] `.github/workflows/ci.yml` and `.github/workflows/daily_pipeline.yml`
-6. **Dashboard & Portfolio Polish:** [ ] Not Started
-   - [ ] `src/dashboard/app.py` deployed to Streamlit Community Cloud, end-to-end verification, and portfolio-ready `README.md`
+
+| # | Milestone | Status | Completed | Remaining |
+|---|---|---|---|---|
+| 1 | **Foundation** | In Progress | `config/locations.csv` (16 locations: 4 TH + 12 Global), `.env.example` / `.env`, `docker-compose.yml` (Postgres 16), `requirements.txt`, Neon config (`.neon`, `neon.ts`) | Verify Neon read-only role & Docker Postgres connection |
+| 2 | **Common & DB Layer** | Done | `src/common/config.py`, `src/common/logging.py`, `src/ingestion/schemas.py`, `src/ingestion/db.py` (`init_db` + idempotent upserts) | — |
+| 3 | **Ingestion & Tests** | Done | `src/ingestion/api_client.py`, `src/ingestion/parsers.py`, `src/ingestion/ingest_daily.py`, `src/ingestion/backfill.py`, `tests/unit/test_parsers.py`, `tests/integration/test_db_upsert.py` | — |
+| 4 | **Transformation (dbt)** | Not Started | Folder structure (`dbt_project/models/staging`, `marts`) | `dbt_project.yml`, `profiles.yml.example`, `sources.yml`, `silver` views, `gold` tables, `schema.yml` tests |
+| 5 | **Automation & CI (GitHub Actions)** | Not Started | `.github/workflows/` folder | `.github/workflows/ci.yml`, `.github/workflows/daily_pipeline.yml` |
+| 6 | **Dashboard & Portfolio Polish** | Not Started | `src/dashboard/` folder | `src/dashboard/app.py`, Streamlit Community Cloud deploy, end-to-end verification, portfolio `README.md` |

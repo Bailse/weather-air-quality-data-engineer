@@ -1,0 +1,17 @@
+name: weather_aq_pipeline
+version: '1.0.0'
+
+profile: weather_aq_pipeline
+
+seed-paths: ["../config"]
+
+models:
+  weather_aq_pipeline:
+    staging:
+      +schema: sliver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+  
+

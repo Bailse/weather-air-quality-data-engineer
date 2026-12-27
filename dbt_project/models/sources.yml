@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: weather_hourly
+        description: "Raw hourly weather data from Open-Meteo API"
+        columns:
+          - name: location_id
+          - name: observed_at_utc
+      - name: air_quality_hourly
+        description: "Raw hourly air quality data from Open-Meteo API"
+        columns:
+          - name: location_id
+          - name: observed_at_utc
+      

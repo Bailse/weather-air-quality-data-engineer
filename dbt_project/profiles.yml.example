@@ -1,0 +1,10 @@
+weather_aq_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"  # reads env var with fallback
+      port: "{{ env_var('POSTGRES_PORT', '5433') | int }}" # cast string env var to int
+      # ... user, pass, dbname, schema, threads, sslmode
+    prod:
+      # ... same keys, with sslmode: require for Neon
