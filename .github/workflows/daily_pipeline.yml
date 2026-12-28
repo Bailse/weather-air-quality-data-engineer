@@ -1,0 +1,87 @@
+name: Daily Pipeline
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # 01:00 UTC = 08:00 ICT
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Ingestion mode"
+        type: choice
+        options:
+          - daily
+          - backfill
+        default: daily
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run ingestion
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MODE: ${{ inputs.mode || 'daily' }}
+        run: |
+          if [ "$MODE" = "backfill" ]; then
+            python -m src.ingestion.backfill
+          else
+            python -m src.ingestion.ingest_daily
+          fi
+
+      - name: Export dbt credentials from DATABASE_URL
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          python - <<'EOF'
+          import os
+          from urllib.parse import unquote, urlparse
+
+          url = os.environ["DATABASE_URL"]
+          parsed = urlparse(url)
+          if not (parsed.hostname and parsed.username and parsed.path.lstrip("/")):
+              raise ValueError("DATABASE_URL is missing host, user, or database name.")
+
+          user = unquote(parsed.username)
+          password = unquote(parsed.password or "")
+          port = parsed.port or 5432
+          dbname = parsed.path.lstrip("/")
+
+          if password:
+              print(f"::add-mask::{password}")
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+              env_file.write(f"DBT_HOST={parsed.hostname}\n")
+              env_file.write(f"DBT_PORT={port}\n")
+              env_file.write(f"DBT_USER={user}\n")
+              env_file.write(f"DBT_PASS={password}\n")
+              env_file.write(f"DBT_DBNAME={dbname}\n")
+          EOF
+
+      - name: Run dbt seed, run, and test
+        working-directory: dbt_project
+        env:
+          DBT_PROFILES_DIR: .
+        run: |
+          cp profiles.yml.example profiles.yml
+          dbt seed --target prod
+          dbt run --target prod
+          dbt test --target prod

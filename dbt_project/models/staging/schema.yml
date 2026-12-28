@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_weather_hourly
+    description: "Cleaned, typed, and deduplicated hourly weather observations from Open-Meteo (UTC)."
+    columns:
+      - name: location_id
+        description: "City identifier matching config/locations.csv."
+        data_tests:
+          - not_null
+      - name: observed_at_utc
+        description: "Observation timestamp in UTC."
+        data_tests:
+          - not_null
+      - name: temperature_2m
+        description: "Air temperature at 2m height (°C)."
+      - name: precipitation
+        description: "Total precipitation (mm)."
+      - name: wind_speed_10m
+        description: "Wind speed at 10m height (km/h)."
+      - name: relative_humidity_2m
+        description: "Relative humidity at 2m height (%)."
+      - name: rain
+        description: "Rain amount (mm)."
+      - name: snowfall
+        description: "Snowfall amount (cm)."
+      - name: showers
+        description: "Showers amount (mm)."
+      - name: weather_code
+        description: "WMO weather interpretation code."
+      - name: dew_point_2m
+        description: "Dew point temperature at 2m height (°C)."
+      - name: pressure_msl
+        description: "Atmospheric pressure reduced to mean sea level (hPa)."
+      - name: cloud_cover
+        description: "Total cloud cover (%)."
+      - name: ingested_at_utc
+        description: "Timestamp when the row was ingested into raw (UTC)."
+        data_tests:
+          - not_null
+
+  - name: stg_air_quality_hourly
+    description: "Cleaned, typed, and deduplicated hourly air quality observations from Open-Meteo (UTC)."
+    columns:
+      - name: location_id
+        description: "City identifier matching config/locations.csv."
+        data_tests:
+          - not_null
+      - name: observed_at_utc
+        description: "Observation timestamp in UTC."
+        data_tests:
+          - not_null
+      - name: pm2_5
+        description: "Fine particulate matter PM2.5 (µg/m³)."
+      - name: pm10
+        description: "Particulate matter PM10 (µg/m³)."
+      - name: us_aqi
+        description: "US Air Quality Index."
+      - name: european_aqi
+        description: "European Air Quality Index."
+      - name: carbon_monoxide
+        description: "Carbon monoxide CO (µg/m³)."
+      - name: nitrogen_dioxide
+        description: "Nitrogen dioxide NO₂ (µg/m³)."
+      - name: sulphur_dioxide
+        description: "Sulphur dioxide SO₂ (µg/m³)."
+      - name: ozone
+        description: "Ozone O₃ (µg/m³)."
+      - name: ingested_at_utc
+        description: "Timestamp when the row was ingested into raw (UTC)."
+        data_tests:
+          - not_null

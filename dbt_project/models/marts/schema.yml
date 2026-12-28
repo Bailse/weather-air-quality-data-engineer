@@ -1,0 +1,227 @@
+version: 2
+
+models:
+  - name: dim_location
+    description: "Location dimension table built from config/locations.csv (4 Thailand + 12 Global cities)."
+    columns:
+      - name: location_id
+        description: "Primary key matching config/locations.csv."
+        data_tests:
+          - not_null
+          - unique
+      - name: city
+        description: "City display name."
+        data_tests:
+          - not_null
+      - name: country
+        description: "Country display name."
+        data_tests:
+          - not_null
+      - name: country_code
+        description: "ISO 3166-1 alpha-2 country code."
+        data_tests:
+          - not_null
+      - name: region_group
+        description: "Comparison group: Thailand or Global."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Thailand', 'Global']
+      - name: latitude
+        description: "City latitude (decimal degrees)."
+        data_tests:
+          - not_null
+      - name: longitude
+        description: "City longitude (decimal degrees)."
+        data_tests:
+          - not_null
+      - name: timezone
+        description: "IANA timezone name used for UTC-to-local conversion."
+        data_tests:
+          - not_null
+
+  - name: fct_city_hourly
+    description: "Hourly weather and air quality fact table per city, with UTC and local timestamps."
+    columns:
+      - name: location_id
+        description: "Foreign key to dim_location."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+      - name: observed_at_utc
+        description: "Observation timestamp in UTC."
+        data_tests:
+          - not_null
+      - name: observed_at_local
+        description: "Observation timestamp converted to the city's local timezone."
+        data_tests:
+          - not_null
+      - name: observed_date_local
+        description: "Local calendar date derived from observed_at_local."
+        data_tests:
+          - not_null
+      - name: city
+        description: "City display name."
+      - name: country
+        description: "Country display name."
+      - name: region_group
+        description: "Comparison group: Thailand or Global."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Thailand', 'Global']
+      - name: temperature_2m
+        description: "Air temperature at 2m height (°C)."
+      - name: relative_humidity_2m
+        description: "Relative humidity at 2m height (%)."
+      - name: precipitation
+        description: "Total precipitation (mm)."
+      - name: rain
+        description: "Rain amount (mm)."
+      - name: snowfall
+        description: "Snowfall amount (cm)."
+      - name: showers
+        description: "Showers amount (mm)."
+      - name: wind_speed_10m
+        description: "Wind speed at 10m height (km/h)."
+      - name: weather_code
+        description: "WMO weather interpretation code."
+      - name: dew_point_2m
+        description: "Dew point temperature at 2m height (°C)."
+      - name: pressure_msl
+        description: "Atmospheric pressure reduced to mean sea level (hPa)."
+      - name: cloud_cover
+        description: "Total cloud cover (%)."
+      - name: pm2_5
+        description: "Fine particulate matter PM2.5 (µg/m³)."
+      - name: pm10
+        description: "Particulate matter PM10 (µg/m³)."
+      - name: us_aqi
+        description: "US Air Quality Index."
+      - name: european_aqi
+        description: "European Air Quality Index."
+      - name: carbon_monoxide
+        description: "Carbon monoxide CO (µg/m³)."
+      - name: nitrogen_dioxide
+        description: "Nitrogen dioxide NO₂ (µg/m³)."
+      - name: sulphur_dioxide
+        description: "Sulphur dioxide SO₂ (µg/m³)."
+      - name: ozone
+        description: "Ozone O₃ (µg/m³)."
+
+  - name: mart_daily_summary
+    description: "Daily weather and air quality summary aggregated per city and local date."
+    columns:
+      - name: observed_date_local
+        description: "Local calendar date."
+        data_tests:
+          - not_null
+      - name: location_id
+        description: "Foreign key to dim_location."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+      - name: city
+        description: "City display name."
+      - name: country
+        description: "Country display name."
+      - name: region_group
+        description: "Comparison group: Thailand or Global."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Thailand', 'Global']
+      - name: hours_observed
+        description: "Number of hourly observations included in the local day."
+      - name: avg_temperature_2m
+        description: "Average air temperature at 2m height (°C)."
+      - name: min_temperature_2m
+        description: "Minimum air temperature at 2m height (°C)."
+      - name: max_temperature_2m
+        description: "Maximum air temperature at 2m height (°C)."
+      - name: avg_relative_humidity_2m
+        description: "Average relative humidity at 2m height (%)."
+      - name: min_relative_humidity_2m
+        description: "Minimum relative humidity at 2m height (%)."
+      - name: max_relative_humidity_2m
+        description: "Maximum relative humidity at 2m height (%)."
+      - name: avg_wind_speed_10m
+        description: "Average wind speed at 10m height (km/h)."
+      - name: min_wind_speed_10m
+        description: "Minimum wind speed at 10m height (km/h)."
+      - name: max_wind_speed_10m
+        description: "Maximum wind speed at 10m height (km/h)."
+      - name: total_precipitation
+        description: "Sum of precipitation (mm)."
+      - name: total_rain
+        description: "Sum of rain (mm)."
+      - name: total_snowfall
+        description: "Sum of snowfall (cm)."
+      - name: total_showers
+        description: "Sum of showers (mm)."
+      - name: avg_pm2_5
+        description: "Average PM2.5 (µg/m³)."
+      - name: min_pm2_5
+        description: "Minimum PM2.5 (µg/m³)."
+      - name: max_pm2_5
+        description: "Maximum PM2.5 (µg/m³)."
+      - name: avg_pm10
+        description: "Average PM10 (µg/m³)."
+      - name: min_pm10
+        description: "Minimum PM10 (µg/m³)."
+      - name: max_pm10
+        description: "Maximum PM10 (µg/m³)."
+      - name: avg_us_aqi
+        description: "Average US Air Quality Index."
+      - name: min_us_aqi
+        description: "Minimum US Air Quality Index."
+      - name: max_us_aqi
+        description: "Maximum US Air Quality Index."
+      - name: avg_european_aqi
+        description: "Average European Air Quality Index."
+      - name: min_european_aqi
+        description: "Minimum European Air Quality Index."
+      - name: max_european_aqi
+        description: "Maximum European Air Quality Index."
+
+  - name: mart_thailand_vs_global
+    description: "Daily regional comparison between Thailand (4 cities) and Global (12 cities)."
+    columns:
+      - name: observed_date_local
+        description: "Local calendar date."
+        data_tests:
+          - not_null
+      - name: region_group
+        description: "Comparison group: Thailand or Global."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Thailand', 'Global']
+      - name: city_count
+        description: "Number of distinct cities included for the region and date."
+      - name: avg_temperature_2m
+        description: "Average temperature across cities in the region (°C)."
+      - name: avg_relative_humidity_2m
+        description: "Average relative humidity across cities in the region (%)."
+      - name: avg_wind_speed_10m
+        description: "Average wind speed across cities in the region (km/h)."
+      - name: avg_daily_precipitation
+        description: "Average daily precipitation per city in the region (mm)."
+      - name: avg_pm2_5
+        description: "Average PM2.5 across cities in the region (µg/m³)."
+      - name: avg_pm10
+        description: "Average PM10 across cities in the region (µg/m³)."
+      - name: avg_us_aqi
+        description: "Average US Air Quality Index across cities in the region."
+      - name: avg_european_aqi
+        description: "Average European Air Quality Index across cities in the region."

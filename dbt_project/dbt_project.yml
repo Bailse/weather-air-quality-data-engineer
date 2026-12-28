@@ -8,7 +8,7 @@ seed-paths: ["../config"]
 models:
   weather_aq_pipeline:
     staging:
-      +schema: sliver
+      +schema: silver
       +materialized: view
     marts:
       +schema: gold
