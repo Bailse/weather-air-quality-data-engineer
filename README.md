@@ -1,7 +1,7 @@
 # Thailand & Global Weather + Air Quality Pipeline
 
 An end-to-end automated Data Engineering pipeline that collects hourly weather and air quality data across **16 cities** (4 Thailand + 12 Global), transforms it through a **Medallion architecture (`raw` → `silver` → `gold`)** in PostgreSQL with **dbt**, runs daily via **GitHub Actions**, and serves interactive visual comparisons in **Streamlit & Plotly**.
-
+https://weather-air-quality-data-engineer-hohzhbapqzrznxwuirqnxh.streamlit.app
 ## Architecture
 
 ```mermaid
