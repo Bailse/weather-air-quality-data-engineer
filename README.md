@@ -6,11 +6,11 @@ An end-to-end automated Data Engineering pipeline that collects hourly weather a
 
 ```mermaid
 flowchart LR
-    A["Open-Meteo APIs<br/>(Weather + Air Quality)"] -->|httpx + retry/backoff| B["Python Ingestion<br/>(daily / 90-day backfill)"]
-    B -->|idempotent upsert| C["PostgreSQL (Neon)<br/>raw schema"]
-    C -->|dbt views (UTC)| D["silver schema<br/>(stg_weather_hourly, stg_air_quality_hourly)"]
-    D -->|dbt tables (UTC + local)| E["gold schema<br/>(dim_location, fct_city_hourly,<br/>mart_daily_summary, mart_thailand_vs_global)"]
-    E -->|read-only role| F["Streamlit + Plotly<br/>Dashboard"]
+    A["Open-Meteo APIs<br/>(Weather + Air Quality)"] -->|"httpx + retry/backoff"| B["Python Ingestion<br/>(daily / 90-day backfill)"]
+    B -->|"idempotent upsert"| C["PostgreSQL (Neon)<br/>raw schema"]
+    C -->|"dbt views (UTC)"| D["silver schema<br/>(stg_weather_hourly, stg_air_quality_hourly)"]
+    D -->|"dbt tables (UTC + local)"| E["gold schema<br/>(dim_location, fct_city_hourly,<br/>mart_daily_summary, mart_thailand_vs_global)"]
+    E -->|"read-only role"| F["Streamlit + Plotly<br/>Dashboard"]
     G["GitHub Actions<br/>(cron 01:00 UTC + CI)"] -.-> B
     G -.-> D
 ```
