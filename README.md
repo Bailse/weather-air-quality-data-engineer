@@ -1,16 +1,16 @@
 # Thailand & Global Weather + Air Quality Pipeline
 
-An end-to-end automated Data Engineering pipeline that collects hourly weather and air quality data across **16 cities** (4 Thailand + 12 Global), transforms it through a **Medallion architecture (`raw` → `silver` → `gold`)** in PostgreSQL with **dbt**, runs daily via **GitHub Actions**, and serves insights in **Streamlit**.
+An end-to-end automated Data Engineering pipeline that collects hourly weather and air quality data across **16 cities** (4 Thailand + 12 Global), transforms it through a **Medallion architecture (`raw` → `silver` → `gold`)** in PostgreSQL with **dbt**, runs daily via **GitHub Actions**, and serves interactive visual comparisons in **Streamlit & Plotly**.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A["Open-Meteo APIs<br/>(Weather + Air Quality)"] -->|httpx + retry/backoff| B["Python Ingestion<br/>(daily / backfill)"]
+    A["Open-Meteo APIs<br/>(Weather + Air Quality)"] -->|httpx + retry/backoff| B["Python Ingestion<br/>(daily / 90-day backfill)"]
     B -->|idempotent upsert| C["PostgreSQL (Neon)<br/>raw schema"]
     C -->|dbt views (UTC)| D["silver schema<br/>(stg_weather_hourly, stg_air_quality_hourly)"]
     D -->|dbt tables (UTC + local)| E["gold schema<br/>(dim_location, fct_city_hourly,<br/>mart_daily_summary, mart_thailand_vs_global)"]
-    E -->|read-only role| F["Streamlit Dashboard"]
+    E -->|read-only role| F["Streamlit + Plotly<br/>Dashboard"]
     G["GitHub Actions<br/>(cron 01:00 UTC + CI)"] -.-> B
     G -.-> D
 ```
@@ -25,7 +25,34 @@ flowchart LR
 | Transformation | `dbt-postgres` (`silver` views in UTC, `gold` tables with local timezone conversion) |
 | Data Quality | `pytest` (unit + integration tests) and `dbt test` (`not_null`, `unique`, `relationships`, `accepted_values`) |
 | Orchestration & CI | GitHub Actions (`ci.yml` on push/PR, `daily_pipeline.yml` cron `0 1 * * *` = 08:00 ICT + manual `workflow_dispatch`) |
-| Dashboard | Streamlit (deployable on Streamlit Community Cloud with read-only DB role) |
+| Dashboard | Streamlit, Plotly, `pandas` (deployable on Streamlit Community Cloud with a read-only DB role) |
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/
+│   ├── ci.yml                     # Unit tests on push/PR (Python 3.12)
+│   └── daily_pipeline.yml         # Scheduled daily ingestion + dbt seed/run/test
+├── config/
+│   └── locations.csv              # Single source of truth for the 16 tracked cities
+├── dbt_project/
+│   ├── models/
+│   │   ├── staging/               # silver views (UTC): stg_weather_hourly, stg_air_quality_hourly
+│   │   └── marts/                 # gold tables: dim_location, fct_city_hourly, mart_daily_summary, mart_thailand_vs_global
+│   ├── macros/                    # Custom schema naming
+│   └── profiles.yml.example       # Local & prod dbt profile template
+├── src/
+│   ├── common/                    # Config loader & structured logging
+│   ├── ingestion/                 # API client, Pydantic schemas, parsers, DB upserts, daily & backfill jobs
+│   └── dashboard/
+│       └── app.py                 # Interactive Streamlit + Plotly dashboard
+├── tests/
+│   ├── unit/                      # Parser & transformation unit tests
+│   └── integration/               # PostgreSQL idempotent upsert tests
+├── docker-compose.yml             # Local Postgres 16 container
+└── requirements.txt
+```
 
 ## Tracked Cities (`config/locations.csv`)
 
@@ -44,6 +71,16 @@ Single source of truth shared between Python ingestion and dbt (`seed-paths: [".
   - `mart_daily_summary` — Per city-day averages, mins, maxes, totals, and `hours_observed`
   - `mart_thailand_vs_global` — Regional daily averages comparing Thailand vs. Global
 
+## Dashboard Highlights (`src/dashboard/app.py`)
+
+Built with **Streamlit** and **Plotly** using a colorblind-friendly (Okabe-Ito inspired) palette and 10-minute query caching (`@st.cache_data(ttl=600)`):
+
+- **6 Tracked Metrics:** PM2.5 (µg/m³), US AQI, PM10 (µg/m³), Temperature (°C), Relative Humidity (%), and Wind Speed (km/h), with optional **WHO 24h / Good AQI guideline reference lines**.
+- **KPI Summary Strip:** Thailand average vs. Global baseline (with semantic delta coloring), days Thailand exceeded Global, and the largest single-day gap.
+- **Regional Trend Chart:** Dual-line daily comparison between Thailand and the Global baseline with shaded variance and unified hover tooltips.
+- **City-Level Comparison:** Horizontal diverging bar chart comparing cities against a selectable baseline (Global Average, Thailand Average, or any individual city), plus a multi-city daily trend chart when comparing specific cities.
+- **Data Explorer & Export:** Expandable daily city summary table with one-click filtered CSV download.
+
 ## Quickstart (Local Development)
 
 1. **Configure environment**
@@ -59,8 +96,11 @@ Single source of truth shared between Python ingestion and dbt (`seed-paths: [".
    ```
 3. **Run ingestion (backfill or daily)**
    ```bash
+   # Backfill last 90 days (or specify --start-date YYYY-MM-DD --end-date YYYY-MM-DD)
    python -m src.ingestion.backfill
-   # or: python -m src.ingestion.ingest_daily
+
+   # Daily incremental ingestion
+   python -m src.ingestion.ingest_daily
    ```
 4. **Run dbt transformations & tests**
    ```bash
